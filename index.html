@@ -370,21 +370,21 @@
           <div class="flex flex-col gap-12" data-rise style="--i:1">
             <div class="flex flex-col gap-3.5">
               <h3 class="text-2xl font-medium">What</h3>
-              <p class="text-2xl/9 text-pretty text-muted-foreground">Every ticket arrives classified, diagnosed, and contextualized before an IT admin opens it.</p>
+              <p class="text-2xl/9 text-pretty text-muted-foreground">AI ticket triage prepares every new ticket before an IT admin opens it. It sets the category, checks the account and device, collects diagnostic information and knowledge articles, and writes a note for IT.</p>
             </div>
             <div class="flex flex-col gap-3.5">
               <h3 class="text-2xl font-medium">How</h3>
               <ul class="flex flex-col gap-3 text-2xl/9 text-muted-foreground">
-              <li class="flex gap-3.5"><i class="ri-check-line mt-1 text-2xl text-foreground" aria-hidden="true"></i><span>IT admins stop preparing tickets by hand</span></li>
-              <li class="flex gap-3.5"><i class="ri-check-line mt-1 text-2xl text-foreground" aria-hidden="true"></i><span>Live in hours: cloud to cloud, nothing to install</span></li>
               <li class="flex gap-3.5"><i class="ri-check-line mt-1 text-2xl text-foreground" aria-hidden="true"></i><span>Triage rules written in plain English</span></li>
+              <li class="flex gap-3.5"><i class="ri-check-line mt-1 text-2xl text-foreground" aria-hidden="true"></i><span>Uses your own categories and urgency levels</span></li>
+              <li class="flex gap-3.5"><i class="ri-check-line mt-1 text-2xl text-foreground" aria-hidden="true"></i><span>Read-only checks in your tools</span></li>
               </ul>
             </div>
             <!-- The example reads as an aside: a faint panel with a 1px rule on
                  the left, slightly smaller text, and the ticket's title in full color. -->
             <div class="flex flex-col gap-3 border-l border-foreground bg-muted/50 px-8 py-6">
               <h3 class="flex items-center gap-3 text-xl font-medium"><i class="ri-ticket-2-line text-xl" aria-hidden="true"></i>Example</h3>
-              <p class="text-xl/8 text-pretty text-muted-foreground">A <span class="font-medium text-foreground">“Can’t connect to VPN”</span> ticket lands in HaloPSA. Automate sets the type and priority, adds the laptop’s network status from the RMM, and attaches the VPN article.</p>
+              <p class="text-xl/8 text-pretty text-muted-foreground">A <span class="font-medium text-foreground">“Can’t connect to VPN”</span> ticket lands in HaloPSA. Automate checks the laptop and its VPN profile in Intune, and records it as Network, medium urgency.</p>
             </div>
           </div>
 
@@ -393,10 +393,10 @@
               <!-- Return path above the row: up from the Automate block's top
                    center, left, then down into the ticket's top center with an
                    arrowhead, labelled above the line. Offsets: left = half the
-                   ticket's width (143px), right = half the Automate block's
+                   ticket's width (158px), right = half the Automate block's
                    width (138px); the ticket is 2px shorter than the block, so
                    its drop runs 1px further. -->
-              <div aria-hidden="true" class="pointer-events-none absolute right-[138px] bottom-full left-[143px] h-[68px]">
+              <div aria-hidden="true" class="pointer-events-none absolute right-[138px] bottom-full left-[158px] h-[68px]">
                 <span class="absolute top-0 left-1/2 -translate-x-1/2 text-lg whitespace-nowrap text-muted-foreground">Context is written back to the ticket</span>
                 <span class="absolute top-10 right-0 left-0 h-px bg-foreground"></span>
                 <span class="absolute top-10 right-0 bottom-0 w-px bg-foreground"></span>
@@ -407,7 +407,7 @@
                 <span class="flex size-10 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-ticket-2-line text-xl" aria-hidden="true"></i></span>
                 <span class="flex flex-col">
                   <span class="font-medium">ITSM ticket</span>
-                  <span class="text-lg text-muted-foreground">Halo · Jira · ConnectWise</span>
+                  <span class="text-lg text-muted-foreground">HaloPSA · ConnectWise PSA</span>
                 </span>
               </div>
               <!-- Arrow from the ticket into the webhook: 1px like the other
@@ -429,38 +429,38 @@
               </div>
               <ol class="flex flex-col divide-y divide-border">
                 <li class="flex gap-4 px-7 py-2 text-lg">
-                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-sticky-note-line text-lg" aria-hidden="true"></i></span>
+                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-user-search-line text-lg" aria-hidden="true"></i></span>
                   <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
-                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Triage note</span></span>
-                    <span class="text-base text-pretty text-muted-foreground">Adds a summary, sentiment, urgency, and entities.</span>
-                  </span>
-                </li>
-                <li class="flex gap-4 px-7 py-2 text-lg">
-                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-price-tag-3-line text-lg" aria-hidden="true"></i></span>
-                  <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
-                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Type</span></span>
-                    <span class="text-base text-pretty text-muted-foreground">Sets type, subtype, and item from your definitions.</span>
-                  </span>
-                </li>
-                <li class="flex gap-4 px-7 py-2 text-lg">
-                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-alarm-warning-line text-lg" aria-hidden="true"></i></span>
-                  <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
-                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Priority</span></span>
-                    <span class="text-base text-pretty text-muted-foreground">Sets priority from your definitions.</span>
+                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Resolve identity</span></span>
+                    <span class="text-base text-pretty text-muted-foreground">Finds the employee and the device the ticket is about.</span>
                   </span>
                 </li>
                 <li class="flex gap-4 px-7 py-2 text-lg">
                   <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-stethoscope-line text-lg" aria-hidden="true"></i></span>
                   <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
-                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Diagnostics</span><span class="flex"><span class="flex items-center gap-1.5 border border-border bg-muted/60 px-2.5 py-0.5 text-sm text-muted-foreground"><i class="ri-computer-line text-foreground" aria-hidden="true"></i>RMM</span><span class="-ml-px flex items-center gap-1.5 border border-border bg-muted/60 px-2.5 py-0.5 text-sm text-muted-foreground"><i class="ri-smartphone-line text-foreground" aria-hidden="true"></i>MDM</span><span class="-ml-px flex items-center gap-1.5 border border-border bg-muted/60 px-2.5 py-0.5 text-sm text-muted-foreground"><i class="ri-fingerprint-line text-foreground" aria-hidden="true"></i>IdP</span></span></span>
-                    <span class="text-base text-pretty text-muted-foreground">Adds diagnostics using external integrations.</span>
+                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Diagnose</span></span>
+                    <span class="text-base text-pretty text-muted-foreground">Runs read-only checks on the account and device in your tools.</span>
                   </span>
                 </li>
                 <li class="flex gap-4 px-7 py-2 text-lg">
                   <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-book-open-line text-lg" aria-hidden="true"></i></span>
                   <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
-                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Knowledge base</span></span>
-                    <span class="text-base text-pretty text-muted-foreground">Attaches relevant documentation.</span>
+                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Find articles</span></span>
+                    <span class="text-base text-pretty text-muted-foreground">Searches your knowledge base for articles that answer it.</span>
+                  </span>
+                </li>
+                <li class="flex gap-4 px-7 py-2 text-lg">
+                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-price-tag-3-line text-lg" aria-hidden="true"></i></span>
+                  <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
+                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Classify</span></span>
+                    <span class="text-base text-pretty text-muted-foreground">Sets the category and urgency, and how sure it is.</span>
+                  </span>
+                </li>
+                <li class="flex gap-4 px-7 py-2 text-lg">
+                  <span class="flex size-9 shrink-0 items-center justify-center border border-border bg-background"><i class="ri-sticky-note-line text-lg" aria-hidden="true"></i></span>
+                  <span class="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
+                    <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1.75"><span class="font-medium">Write the note</span></span>
+                    <span class="text-base text-pretty text-muted-foreground">Adds what it found and next steps for IT.</span>
                   </span>
                 </li>
               </ol>
