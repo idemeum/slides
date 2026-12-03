@@ -71,13 +71,14 @@
 
   @layer base {
     * { @apply border-border outline-ring/50; }
-    html, body { @apply h-full bg-muted font-sans text-foreground antialiased; }
+    html, body { @apply h-full bg-background font-sans text-foreground antialiased; }
   }
 </style>
 
 <style>
   /* The stage is one 1920×1080 slide, scaled by the script to fit the
-     window and centered, with the page's gray showing around it. */
+     window and centered. The page is the slides' white, so on windows wider
+     or taller than 16:9 the space around the slide blends in. */
   .deck-viewport { position: fixed; inset: 0; overflow: hidden; }
   .deck-stage {
     position: absolute; top: 50%; left: 50%;
@@ -86,6 +87,12 @@
   }
   .slide { position: absolute; inset: 0; overflow: hidden; display: none; }
   .slide.is-active { display: block; }
+  /* Slides with the hero's grid and glow (title, dividers, thank you) let
+     those layers run past the slide's edges: the layers are twice the
+     slide's size, with their gradients scaled to match, so inside the slide
+     nothing changes, and a window wider or taller than 16:9 sees them fade
+     out instead of stopping at a hard edge. */
+  .slide.bleed { overflow: visible; }
 
   /* Integration logos from the website, inlined so the deck stays one
      file. A logo is a span: class="logo logo-okta size-7". */
@@ -132,6 +139,7 @@
       width: 1920px; height: 1080px;
       break-after: page;
     }
+    .slide.bleed { overflow: hidden; }
     .slide [data-rise] { animation: none !important; }
     .deck-controls { display: none !important; }
   }
@@ -143,10 +151,10 @@
   <main class="deck-stage" id="deck">
 
     <!-- 1 · Title -->
-    <section class="slide bg-background" aria-label="Title">
+    <section class="slide bleed bg-background" aria-label="Title">
       <!-- Background net and glow, as on the website's heroes. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[radial-gradient(ellipse_30%_25%_at_50%_25%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
 
       <div class="relative flex h-full flex-col px-40 py-24">
         <header class="flex items-center justify-between" data-rise>
@@ -231,10 +239,10 @@
     </section>
 
     <!-- 3 · Solutions (section divider) -->
-    <section class="slide bg-background" aria-label="Solutions">
+    <section class="slide bleed bg-background" aria-label="Solutions">
       <!-- Background net and glow, as on the title slide. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[radial-gradient(ellipse_30%_25%_at_50%_25%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
 
       <div class="relative flex h-full flex-col px-40 py-24">
         <div class="my-auto">
@@ -917,10 +925,10 @@
     </section>
 
     <!-- 10 · Products (section divider) -->
-    <section class="slide bg-background" aria-label="Products">
+    <section class="slide bleed bg-background" aria-label="Products">
       <!-- Background net and glow, as on the title slide. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[radial-gradient(ellipse_30%_25%_at_50%_25%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
 
       <div class="relative flex h-full flex-col px-40 py-24">
         <div class="my-auto">
@@ -1334,10 +1342,10 @@
 
 
     <!-- 14 · Thank you (closing, built like the title slide) -->
-    <section class="slide bg-background" aria-label="Thank you">
+    <section class="slide bleed bg-background" aria-label="Thank you">
       <!-- Background net and glow, as on the title slide. -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[radial-gradient(ellipse_30%_25%_at_50%_25%,color-mix(in_oklab,var(--color-primary)_12%,transparent),transparent)]"></div>
 
       <div class="relative flex h-full flex-col px-40 py-24">
         <header class="flex items-center justify-between" data-rise>
