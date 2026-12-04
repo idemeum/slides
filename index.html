@@ -470,7 +470,48 @@
       </div>
     </section>
 
-    <!-- 6 · AI ticket resolution (ticket triage, plus resolution) -->
+    <!-- 6 · AI ticket triage demo (the YouTube video, played in place) -->
+    <section class="slide bg-background" aria-label="AI ticket triage in action">
+      <div class="relative flex h-full flex-col px-40 py-24">
+        <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>AI ticket triage in action</h2>
+
+        <!-- The demo from idemeum's YouTube channel ("AI ticket triage for IT
+             teams", 3:28) in a card frame, 1152x648, as large as the slide
+             allows with room around it. Until it's clicked it shows the video's
+             own thumbnail with a "Play demo" pill in the thumbnail's empty
+             bottom-left corner, so nothing plays by surprise and nothing loads
+             from YouTube but the picture. A click swaps in YouTube's
+             privacy-enhanced player, playing (the script's video players);
+             leaving the slide puts the thumbnail back, which stops it. While
+             the player has focus, keys go to YouTube, so move on with the
+             arrows at the bottom right. -->
+        <div class="my-auto flex justify-center" data-rise style="--i:1">
+          <div class="relative h-[648px] w-[1152px] overflow-hidden rounded-[24px] bg-primary shadow-2xl shadow-black/15 ring-1 ring-border" data-video="xN_auwRPT5E" data-video-title="AI ticket triage for IT teams">
+            <button type="button" class="group absolute inset-0 block size-full cursor-pointer" data-video-play aria-label="Play the AI ticket triage demo, 3 minutes 28 seconds">
+              <img src="https://i.ytimg.com/vi/xN_auwRPT5E/maxresdefault.jpg" alt="" class="absolute inset-0 size-full object-cover" />
+              <span aria-hidden="true" class="absolute bottom-10 left-10 flex items-center gap-3.5 rounded-full bg-background py-2.5 pr-6 pl-2.5 text-2xl font-medium text-foreground shadow-xl transition-transform duration-300 group-hover:scale-105">
+                <span class="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><i class="ri-play-fill translate-x-px text-[28px]"></i></span>
+                Play demo
+                <span class="text-muted-foreground">3:28</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-between text-xl text-muted-foreground">
+          <div class="flex items-center gap-2.5">
+            <img src="data:image/png;base64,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" alt="" class="size-8 shrink-0 rounded-[15%]" />
+            <span class="font-semibold tracking-tight text-foreground">idemeum</span>
+          </div>
+          <div class="flex items-center gap-6">
+            <a href="https://idemeum.com" target="_blank" rel="noopener" class="flex items-center gap-1.5 transition-colors hover:text-foreground">idemeum.com<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+            <span class="shrink-0 border border-border bg-background px-3 py-1 text-lg text-muted-foreground tabular-nums" data-slide-number></span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 7 · AI ticket resolution (ticket triage, plus resolution) -->
     <section class="slide bg-background" aria-label="AI ticket resolution">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>AI ticket resolution</h2>
@@ -566,7 +607,7 @@
       </div>
     </section>
 
-    <!-- 7 · Self-service IT support -->
+    <!-- 8 · Self-service IT support -->
     <section class="slide bg-background" aria-label="Self-service IT support">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>Self-service IT support</h2>
@@ -707,7 +748,7 @@
       </div>
     </section>
 
-    <!-- 8 · IT workflow automation (work that needs no ticket) -->
+    <!-- 9 · IT workflow automation (work that needs no ticket) -->
     <section class="slide bg-background" aria-label="IT workflow automation">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>IT workflow automation</h2>
@@ -808,7 +849,7 @@
       </div>
     </section>
 
-    <!-- 9 · Proactive IT (Assist acts before the employee asks) -->
+    <!-- 10 · Proactive IT (Assist acts before the employee asks) -->
     <section class="slide bg-background" aria-label="Proactive IT">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>Proactive IT</h2>
@@ -924,7 +965,7 @@
       </div>
     </section>
 
-    <!-- 10 · Products (section divider) -->
+    <!-- 11 · Products (section divider) -->
     <section class="slide bleed bg-background" aria-label="Products">
       <!-- Background net and glow, as on the title slide. -->
       <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
@@ -948,7 +989,7 @@
       </div>
     </section>
 
-    <!-- 11 · AI that gets work done (the two agents) -->
+    <!-- 12 · AI that gets work done (the two agents) -->
     <section class="slide bg-background" aria-label="AI that gets work done">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>AI that gets work done</h2>
@@ -1070,7 +1111,7 @@
       </div>
     </section>
 
-    <!-- 12 · Assist -->
+    <!-- 13 · Assist -->
     <section class="slide bg-background" aria-label="Assist">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>Assist</h2>
@@ -1197,7 +1238,7 @@
       </div>
     </section>
 
-    <!-- 13 · Automate -->
+    <!-- 14 · Automate -->
     <section class="slide bg-background" aria-label="Automate">
       <div class="relative flex h-full flex-col px-40 py-24">
         <h2 class="font-heading text-7xl/20 font-bold tracking-tight text-balance" data-rise>Automate</h2>
@@ -1341,7 +1382,7 @@
     </section>
 
 
-    <!-- 14 · Thank you (closing, built like the title slide) -->
+    <!-- 15 · Thank you (closing, built like the title slide) -->
     <section class="slide bleed bg-background" aria-label="Thank you">
       <!-- Background net and glow, as on the title slide. -->
       <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[960px] -inset-y-[540px] bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:112px_112px] bg-[position:960px_540px] opacity-40 [mask-image:radial-gradient(ellipse_35%_30%_at_50%_45%,black,transparent)]"></div>
@@ -1436,6 +1477,7 @@
   function show(index) {
     current = Math.max(0, Math.min(slides.length - 1, index))
     slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current))
+    resetVideos()
     climbs.forEach((root) => {
       const active = root.closest(".slide").classList.contains("is-active")
       if (active && root.dataset.shown !== "true") climb(root)
@@ -1502,6 +1544,40 @@
 
   // Printed slides show the finished path.
   addEventListener("beforeprint", () => climbs.forEach((root) => stopClimb(root, 4)))
+
+  // Video players (the triage demo slide): the frame shows the video's
+  // thumbnail and a play pill; a click swaps in YouTube's privacy-enhanced
+  // player, playing. When the slide is left, the thumbnail goes back, which
+  // stops the video. YouTube needs the page's address as the referrer, so a
+  // deck opened as a local file (which has none) opens the video on YouTube
+  // in a new tab instead of showing YouTube's "Error 153".
+  const videos = [...document.querySelectorAll("[data-video]")]
+  videos.forEach((frame) => {
+    frame.thumbnail = frame.innerHTML
+    frame.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-video-play]")) return
+      if (location.protocol === "file:") {
+        window.open(`https://www.youtube.com/watch?v=${frame.dataset.video}`, "_blank", "noopener")
+        return
+      }
+      const player = document.createElement("iframe")
+      player.className = "absolute inset-0 size-full"
+      player.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.video}?autoplay=1&rel=0&playsinline=1`
+      player.title = frame.dataset.videoTitle
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"
+      player.allowFullscreen = true
+      player.referrerPolicy = "strict-origin-when-cross-origin"
+      frame.replaceChildren(player)
+      player.focus()
+    })
+  })
+
+  function resetVideos() {
+    videos.forEach((frame) => {
+      const active = frame.closest(".slide").classList.contains("is-active")
+      if (!active && frame.querySelector("iframe")) frame.innerHTML = frame.thumbnail
+    })
+  }
 
   // Slide numbers on content slides.
   slides.forEach((slide, i) => {
